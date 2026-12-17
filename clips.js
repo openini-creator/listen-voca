@@ -7,4 +7,11 @@
 //  script:"0:12 영어 문장 | 한국어 해석\n0:18 다음 문장 | 해석"}
 // s, e, who, script는 비워도 돼요.
 window.VOCA_CLIPS=[
+{url:"https://www.youtube.com/shorts/g_W4tf2WAKM",title:"킬리언 머피 인터뷰",who:"배우 · 쇼츠"},
+{url:"https://www.youtube.com/shorts/vTg5ZwVRS70",title:"브라이언 크랜스턴 - 영국 vs 미국 연극 관객",who:"배우 · 쇼츠"},
+{url:"https://www.youtube.com/shorts/lrdzFJv1ru0",title:"마틴 쇼트 - 말 빠른 코미디언",who:"코미디언 · 쇼츠"},
+{url:"https://www.youtube.com/watch?v=19DDMrN1hiA",title:"키아누 리브스 - 스턴트 이야기",who:"그레이엄 노턴 쇼"},
+{url:"https://www.youtube.com/watch?v=K9t7GqmpyEc",title:"세스 로건 - 호랑이 썰",who:"그레이엄 노턴 쇼"},
+{url:"https://www.youtube.com/watch?v=cyrNwIxyozI",title:"데이비드 테넌트 - 양말에 진심인 남자",who:"그레이엄 노턴 쇼"},
+{url:"https://www.youtube.com/watch?v=ub1JzssKCvQ",title:"젠데이아 - 73가지 질문",who:"보그 인터뷰 · 빠른 질문 답변"}
 ];
