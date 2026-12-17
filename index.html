@@ -13,7 +13,7 @@
 <link rel="icon" href="icon-192.png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <title>들리는 보카 탐라</title>
-<meta name="claude:search" content="토익 영단어를 소셜 타임라인처럼 스크롤하며 외우고, 단어와 예문 전체를 소리로 들으며 공부하는 듣기 단어장입니다. 탐라 3회독, 음성메모 멘션으로 받아쓰기·빈칸·뜻 고르기 듣기 퀴즈, 투표형 퀴즈, 북마크와 틀린 단어 모음, 단어-뜻-예문을 이어 읽어 주는 라디오식 연속 듣기가 있습니다. 트위터 타임라인처럼 생긴 영어 단어 암기 앱입니다.">
+<meta name="claude:search" content="토익 영단어를 영미권 20~30대 말투의 영어 트윗(슬랭 포함)으로 읽고 들으며 외우는 듣기 단어장입니다. 번역 보기를 누르면 한국 트위터 말투 번역과 슬랭 설명이 나오고, 음성메모 받아쓰기·빈칸·뜻 고르기 듣기 퀴즈, 투표형 퀴즈, 실제 유튜브 인터뷰를 쇼츠처럼 보는 탭, 연속 듣기가 있습니다. 트위터 타임라인처럼 생긴 영어 공부 앱입니다.">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
 <style>
 :root{color-scheme:light dark;--bg:light-dark(#fff,#000);--ink:light-dark(#0f1419,#e7e9ea);--mut:light-dark(#536471,#7c8288);--line:light-dark(#e8ecee,#2f3336);--card:light-dark(#f6f8f9,#16181c);--hov:light-dark(#f2f4f5,#0d0e10);--ac:#ff5a1f;--acs:light-dark(#fff1ea,#2b1206);--ok:#00a36c;--no:#e8222f;--okS:light-dark(#e6f7f0,#062a1c);--noS:light-dark(#fdeced,#300a0d)}
@@ -72,6 +72,17 @@ header{position:sticky;top:0;padding-top:env(safe-area-inset-top,0px);padding-le
 hr{border:0;border-top:1px solid var(--line);margin:12px 0 10px}
 .mean{font-weight:800;font-size:17px}
 .trn{margin:2px 0 0;color:var(--mut);font-size:15px}
+.ex.tw{font-size:17px;margin:3px 0 4px;line-height:1.5}
+.ex.tw .key,.qt .ex .key{color:var(--ac)}
+.ex.tw .key.hl{color:#fff}
+.trb{display:inline-flex;align-items:center;gap:5px;color:var(--ac);font-size:14px;font-weight:600;height:36px}
+.trb svg{width:15px;height:15px}
+.trw{border-left:3px solid var(--ac);padding:2px 0 2px 12px;margin:0 0 10px}
+.kt{margin:0;font-size:16px;line-height:1.5;word-break:keep-all;overflow-wrap:anywhere}
+.qt .mean{display:block;margin-top:2px}
+.sl{list-style:none;margin:8px 0 2px;padding:0;display:grid;gap:4px;font-size:14px;color:var(--mut)}
+.sl li{line-height:1.4}
+.sl b{color:var(--ink);font-weight:700;margin-right:6px;padding:1px 7px;border-radius:6px;background:var(--acs)}
 .by{color:var(--mut);font-size:13px;display:flex;align-items:center;gap:5px;margin:2px 0 2px}
 .by svg{width:14px;height:14px}
 .act{display:flex;justify-content:space-between;align-items:center;color:var(--mut);font-size:13px;margin:0 -8px}
@@ -288,7 +299,7 @@ form#shForm small{color:var(--mut);font-weight:500;font-size:13px}
  </header>
  <div id="nosup"></div>
  <div id="feed"></div>
- <p class="sample">단어 60개와 예문·트윗은 이 앱을 위해 새로 쓴 연습용 예시예요.</p>
+ <p class="sample">단어 60개와 트윗·번역은 이 앱을 위해 새로 쓴 연습용 예시예요. 실제 사람 계정이 아니에요.</p>
 </main>
 <aside id="side" aria-label="듣기 설정">
  <div class="shd shh"><h2>듣기 설정</h2><button class="ib" data-close aria-label="닫기"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>
@@ -304,7 +315,7 @@ form#shForm small{color:var(--mut);font-weight:500;font-size:13px}
  </section>
  <section class="box">
   <h2>스페이스 듣기</h2>
-  <p>단어 → 뜻 → 예문 → 해석을 쉬지 않고 이어서 읽어 줘요. 화면을 안 봐도 귀로 복습돼요.</p>
+  <p>단어 → 뜻 → 영어 트윗 → 번역을 쉬지 않고 이어서 읽어 줘요. 화면을 안 봐도 귀로 복습돼요.</p>
   <button class="cta ac" id="spOpen">스페이스 열기</button>
  </section>
  <section class="box">
@@ -340,9 +351,9 @@ form#shForm small{color:var(--mut);font-weight:500;font-size:13px}
 <script src="clips.js"></script>
 <script>
 {
-const P=[["야근 요정","overtime_fairy",262],["편의점 마감조","cvs_closing",200],["월요병 말기","monday_blues",218],["집밥 실패러","cook_fail",22],["고양이 집사","cat_butler",34],["헬린이 3주차","gym_week3",350],["택배 기다리는 중","where_parcel",48],["신입사원 생존기","newbie_life",160],["카공족","cafe_study",140],["여행 가고 싶다","wanna_fly",190],["자취 7년차","solo_7yrs",300],["회의록 담당","minutes_guy",230],["중고거래 고수","used_deal_pro",12],["이사 준비중","moving_soon",95]];
+const P=[["maddie","maddie_overtime",262],["priya","priyaaa_k",200],["chloe","chloe_in_nyc",218],["sam","samcooksbadly",22],["hannah","hannah_and_her_cat",34],["olivia","liv_lifts",350],["bree","bree_waits4mail",48],["jordan","newgirl_jordan",160],["ella","ella_studies",140],["maya","maya_wanders",190],["kat","kat_rents_alone",300],["lauren","lauren_in_meetings",230],["tess","thriftqueen_tess",12],["nora","nora_moving_out",95]];
 const D=window.VOCA_WORDS||[];
-const W=D.map(([w,pos,m,ex,tr,p,tw])=>({w,pos,m,ex,tr,p,tw,form:(ex.match(/\*(.+?)\*/)||[,w])[1]}));
+const W=D.map(([w,pos,m,ex,tr,p,sl])=>({w,pos,m,ex,tr,p:p%14,sl:sl||'',form:(ex.match(/\*(.+?)\*/)||[,w])[1]}));
 const DAYS=Math.max(1,Math.ceil(W.length/10));
 const IC={
 spk:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5z" fill="currentColor"/><path d="M15.5 9a4 4 0 0 1 0 6M18 6.5a7.5 7.5 0 0 1 0 11"/></svg>',
@@ -363,7 +374,7 @@ no:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6
 globe:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="8.5"/><path d="M3.5 12h17M12 3.5c2.5 2.6 2.5 14.4 0 17M12 3.5c-2.5 2.6-2.5 14.4 0 17"/></svg>',
 tick:'<svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>'
 };
-const st={clips:[],shCover:true,shKo:true,day:0,tab:'tl',round:{},bm:[],wrong:[],ans:{},liked:[],set:{rate:0.85,acc:'en-US',ko:true},spSrc:'day'};
+const st={trOpen:false,clips:[],shCover:true,shKo:true,day:0,tab:'tl',round:{},bm:[],wrong:[],ans:{},liked:[],set:{rate:0.85,acc:'en-US',ko:true},spSrc:'day'};
 const KEY='deullineun-tl-v1';
 const $=s=>document.querySelector(s);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -409,13 +420,14 @@ function play(seq,btn){if(!TTS.ok){toast('이 브라우저는 음성 읽기를 �
  if(my===TTS.tok){clearOn();return true}return false})()}
 function kara(el){const tks=[...el.querySelectorAll('.tk')];return e=>{if(e.name&&e.name!=='word')return;let k=null;for(const t of tks){if(+t.dataset.c<=e.charIndex)k=t;else break}tks.forEach(t=>t.classList.toggle('hl',t===k))}}
 const plain=ex=>ex.replace(/\*/g,'');
+const koSay=t=>t.replace(/[ㅋㅎㅠㅜ]+/g,' ').replace(/\s+/g,' ').trim();
 function seqFor(g,kind,root){const d=W[g],en=st.set.acc,el=root&&root.querySelector('.ex');
  const S={t:plain(d.ex),lang:en,el};
  if(kind==='w')return[{t:d.w,lang:en}];
  if(kind==='w2')return[{t:d.w,lang:en,gap:900},{t:d.w,lang:en}];
  if(kind==='s')return[S];
  if(kind==='s2')return[{t:plain(d.ex),lang:en}];
- const a=[{t:d.w,lang:en,gap:600}];if(st.set.ko)a.push({t:d.m,lang:'ko-KR',gap:500});a.push(S);if(st.set.ko)a.push({t:d.tr,lang:'ko-KR'});return a}
+ const a=[{t:d.w,lang:en,gap:600}];if(st.set.ko)a.push({t:d.m,lang:'ko-KR',gap:500});a.push(S);if(st.set.ko)a.push({t:koSay(d.tr),lang:'ko-KR'});return a}
 
 /* ---------- pieces ---------- */
 const av=(p,s)=>`<div class="av${s?' s':''}" style="background:hsl(${p[2]} 62% 52%)" aria-hidden="true">${esc(p[0][0])}</div>`;
@@ -425,16 +437,20 @@ function sent(ex){let out='',c=0;for(const tok of ex.split(/(\s+)/)){if(!tok)con
  out+=`<span class="tk${key?' key':''}" data-c="${c}" data-t="${esc(cl.replace(/[^A-Za-zé'’-]/g,''))}">${esc(cl)}</span>`;c+=cl.length}return out}
 const mark=t=>esc(t).replace(/\*(.+?)\*/g,(_,w)=>`<button class="wl" data-tok="${w}">${w}</button>`);
 const isBm=g=>st.bm.includes(g);
+const slang=d=>d.sl?`<ul class="sl">${d.sl.split(' · ').map(x=>{const k=x.indexOf(':');return k<0?`<li>${esc(x)}</li>`:`<li><b>${esc(x.slice(0,k))}</b>${esc(x.slice(k+1))}</li>`}).join('')}</ul>`:'';
 function wordCard(g){const d=W[g];return `<div class="wr"><button class="wbig" data-say="w" data-g="${g}">${esc(d.w)}<i>${IC.spk}</i></button><span class="pos">(${d.pos})</span></div>
+<b class="mean">${esc(d.m)}</b>
 <p class="ex">${sent(d.ex)}</p>
-<button class="mini" data-say="s" data-g="${g}">${IC.play}문장 듣기</button>
-<hr><div class="by">${IC.globe}영어에서 번역됨</div><b class="mean">${esc(d.m)}</b><p class="trn">${esc(d.tr)}</p>`}
-function post(g){const d=W[g],p=P[d.p],n=num(g),lk=st.liked.includes(g);
+<button class="mini" data-say="s" data-g="${g}">${IC.play}트윗 듣기</button>
+<hr><div class="by">${IC.globe}영어에서 번역됨</div><p class="kt">${esc(d.tr)}</p>${slang(d)}`}
+function post(g){const d=W[g],p=P[d.p],n=num(g),lk=st.liked.includes(g),op=st.trOpen;
  return `<article class="post" data-g="${g}">${av(p)}<div>
 <div class="hd"><b>${esc(p[0])}</b><span>@${p[1]} · ${n.t}</span></div>
-<p class="tx">${mark(d.tw)}</p>
-<div class="qt"><div class="hd sm">${BOT}</div>${wordCard(g)}</div>
-<div class="act"><span>${IC.rep}${n.r}</span><span class="hm">${IC.rt}${fmt(n.rt)}</span><button data-like="${g}" class="${lk?'liked':''}" aria-label="좋아요">${lk?IC.liked:IC.like}${fmt(n.lk+(lk?1:0))}</button><span class="hm">${IC.view}${fmt(n.v)}</span><button data-bm="${g}" class="${isBm(g)?'bmd':''}" aria-label="북마크">${isBm(g)?IC.bmd:IC.bm}</button><button class="pill" data-say="a" data-g="${g}">${IC.spk}전체 듣기</button></div>
+<p class="ex tw">${sent(d.ex)}</p>
+<button class="trb" data-trt>${IC.globe}<span>${op?'번역 숨기기':'번역 보기'}</span></button>
+<div class="trw"${op?'':' hidden'}><p class="kt">${esc(d.tr)}</p></div>
+<div class="qt"><div class="hd sm">${BOT}</div><div class="wr"><button class="wbig" data-say="w" data-g="${g}">${esc(d.w)}<i>${IC.spk}</i></button><span class="pos">(${d.pos})</span></div><b class="mean">${esc(d.m)}</b>${slang(d)}</div>
+<div class="act"><span class="hm">${IC.rep}${n.r}</span><button data-like="${g}" class="${lk?'liked':''}" aria-label="좋아요">${lk?IC.liked:IC.like}${fmt(n.lk+(lk?1:0))}</button><span class="hm">${IC.view}${fmt(n.v)}</span><button data-bm="${g}" class="${isBm(g)?'bmd':''}" aria-label="북마크">${isBm(g)?IC.bmd:IC.bm}</button><button class="pill" data-say="s" data-g="${g}">${IC.play}트윗</button><button class="pill" data-say="a" data-g="${g}">${IC.spk}전체</button></div>
 </div></article>`}
 
 /* ---------- options ---------- */
@@ -497,7 +513,7 @@ function render(){stopAll();shTeardown();const d=st.day,c=counts(d),f=$('#feed')
  document.documentElement.classList.toggle('snap',st.tab==='sh');$('#days').hidden=st.tab==='sh';
  if(st.tab==='sh'){h=shHTML()}
  else if(st.tab==='tl'){const r=Math.min(c.r,2);
-  h=`<div class="intro"><p><strong>Day ${d+1} · ${c.r>=3?'3회독 완료':(c.r+1)+'회독째'}</strong><br>영어 단어를 누르면 발음, 예문 단어를 누르면 그 단어만, <strong>전체 듣기</strong>는 단어·뜻·예문을 이어서 읽어 줘요.</p></div>`;
+  h=`<div class="intro"><p><strong>Day ${d+1} · ${c.r>=3?'3회독 완료':(c.r+1)+'회독째'}</strong><br>영어 트윗을 먼저 읽고 들어 보세요. 모르는 단어는 눌러서 발음 듣기, <strong>번역 보기</strong>는 한국 트위터 말투로 풀어 줘요. <strong>전체</strong>는 단어·뜻·트윗·번역을 이어서 읽어요.</p><button class="ghost" data-trall>${st.trOpen?'번역 다 접기':'번역 다 펴기'}</button></div>`;
   h+=shuf(dayG(d),d*97+r*13+1).map(post).join('');
   h+=`<div class="end"><p>${c.r>=3?'3회독 다 했어요. 듣기·퀴즈로 확인해 볼까요?':`${c.r+1}회독 끝까지 왔어요. 순서를 섞어서 다시 볼게요.`}</p>${c.r>=3?`<button class="cta ac" data-tab="ls">듣기 퀴즈 하러 가기</button>`:`<button class="cta" id="nextRound">${c.r+2>3?'3회독 완료하기':(c.r+2)+'회독 시작'}</button>`}</div>`}
  else if(st.tab==='ls'){
@@ -522,7 +538,7 @@ function spList(){if(st.spSrc==='bm'){const s=[...new Set([...st.bm,...st.wrong]
 function spRender(){const L=spList(),b=$('#spBody');
  if(!L.length){b.innerHTML=`<div class="empty"><b>들을 단어가 없어요</b>북마크하거나 틀린 단어가 생기면 여기서 이어 들을 수 있어요.</div>`;$('#spLive').innerHTML='';return}
  if(sp.i>=L.length)sp.i=L.length-1;const g=L[sp.i],d=W[g];
- const ph=['단어','뜻','예문','해석'].filter((_,i)=>st.set.ko||i%2===0);const map=st.set.ko?[0,1,2,3]:[0,-1,1,-1];
+ const ph=['단어','뜻','트윗','번역'].filter((_,i)=>st.set.ko||i%2===0);const map=st.set.ko?[0,1,2,3]:[0,-1,1,-1];
  b.innerHTML=`<div class="stage"><div class="n">${st.spSrc==='bm'?'북마크 + 틀린 단어':'Day '+(st.day+1)} · ${sp.i+1} / ${L.length}</div><div class="bw">${esc(d.w)}</div><div class="bm">${esc(d.pos)} · ${esc(d.m)}</div><p class="ex">${sent(d.ex)}</p><p class="trn">${esc(d.tr)}</p><div class="ph">${ph.map((x,i)=>`<span data-ph="${i}">${x}</span>`).join('')}</div></div>
 <div class="track"><i style="width:${(sp.i+1)/L.length*100}%"></i></div>
 <div class="ctl"><button class="ib" id="spPrev" aria-label="이전 단어">${IC.prev}</button><button class="big" id="spPlay" aria-label="${sp.on?'일시정지':'재생'}">${sp.on?IC.pause:IC.play}</button><button class="ib" id="spNext" aria-label="다음 단어">${IC.next}</button></div>`;
@@ -535,7 +551,7 @@ async function spRun(){const run=++sp.run;sp.on=true;
   const seq=[{t:d.w,lang:en,gap:700,pre:()=>spPhase(0)},{t:d.w,lang:en,r:.8,gap:600}];
   if(st.set.ko){seq.push({t:d.m,lang:'ko-KR',gap:600,pre:()=>spPhase(1)})}
   seq.push({t:plain(d.ex),lang:en,el:stage,gap:500,pre:()=>spPhase(st.set.ko?2:1)});
-  if(st.set.ko)seq.push({t:d.tr,lang:'ko-KR',gap:400,pre:()=>spPhase(3)});
+  if(st.set.ko)seq.push({t:koSay(d.tr),lang:'ko-KR',gap:400,pre:()=>spPhase(3)});
   const ok=await play(seq,null);
   if(run!==sp.run)return;
   if(!ok){sp.on=false;spRender();return}
@@ -635,6 +651,8 @@ addEventListener('resize',()=>{if(st.tab==='sh')document.documentElement.style.s
 
 /* ---------- events ---------- */
 document.addEventListener('click',e=>{if(shClick(e))return;const t=e.target.closest('button,.tk');if(!t)return;
+ if(t.dataset.trt!=null){const w=t.parentElement.querySelector('.trw'),o=w.hidden;w.hidden=!o;t.querySelector('span').textContent=o?'번역 숨기기':'번역 보기';return}
+ if(t.dataset.trall!=null){st.trOpen=!st.trOpen;save();const y=scrollY;render();scrollTo(0,y);return}
  const ds=t.dataset;
  if(t.classList.contains('tk')){if(ds.t)play([{t:ds.t,lang:st.set.acc}],null);return}
  if(ds.say){const g=+ds.g;if(t.classList.contains('on')||(ds.slow&&t.classList.contains('on'))){stopAll();return}
