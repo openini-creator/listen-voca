@@ -160,6 +160,8 @@ aside{align-self:start;position:sticky;top:0;padding:14px 0;display:grid;gap:14p
 .shd{display:none}
 #fab{position:fixed;right:max(18px,env(safe-area-inset-right));bottom:max(18px,env(safe-area-inset-bottom));z-index:30;height:56px;padding:0 22px 0 18px;border-radius:28px;background:var(--ac);color:#fff;font-weight:800;font-size:16px;display:flex;align-items:center;gap:8px;box-shadow:0 6px 20px rgb(0 0 0/.25)}
 #fab svg{width:22px;height:22px}
+#fab{transition:transform .25s,opacity .25s}#fab.away{transform:translateY(140%);opacity:0;pointer-events:none}
+@media(max-width:600px){#fab{width:56px;padding:0;justify-content:center}#fab span{display:none}}
 #dim{position:fixed;inset:0;background:rgb(0 0 0/.45);z-index:40;opacity:0;pointer-events:none;transition:opacity .2s}
 #dim.on{opacity:1;pointer-events:auto}
 .sheet{position:fixed;left:0;right:0;bottom:0;margin:auto;max-width:560px;z-index:50;background:var(--bg);border-radius:22px 22px 0 0;padding:10px 18px max(18px,env(safe-area-inset-bottom));max-height:92vh;overflow-y:auto;transform:translateY(105%);transition:transform .25s ease;box-shadow:0 -8px 30px rgb(0 0 0/.25)}
@@ -312,7 +314,7 @@ form#shForm small{color:var(--mut);font-weight:500;font-size:13px}
 </aside>
 </div>
 
-<button id="fab" aria-label="스페이스 듣기 열기"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 15v-3a8 8 0 0 1 16 0v3"/><rect x="3" y="14" width="5" height="7" rx="2"/><rect x="16" y="14" width="5" height="7" rx="2"/></svg>스페이스</button>
+<button id="fab" aria-label="스페이스 듣기 열기"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 15v-3a8 8 0 0 1 16 0v3"/><rect x="3" y="14" width="5" height="7" rx="2"/><rect x="16" y="14" width="5" height="7" rx="2"/></svg><span>스페이스</span></button>
 <div id="dim"></div>
 <section class="sheet" id="space" aria-label="스페이스 듣기">
  <div class="grab"></div>
@@ -664,6 +666,7 @@ document.addEventListener('click',e=>{if(shClick(e))return;const t=e.target.clos
  if(ds.close!=null){closeSheets();return}
 });
 $('#dim').addEventListener('click',closeSheets);
+{let ly=scrollY;addEventListener('scroll',()=>{const y=scrollY;if(Math.abs(y-ly)>8){$('#fab').classList.toggle('away',y>ly&&y>120);ly=y}},{passive:true})}
 document.addEventListener('keydown',e=>{if(e.key==='Escape')closeSheets()});
 $('#ko').addEventListener('change',e=>{st.set.ko=e.target.checked;save();if($('#space').classList.contains('open'))spRender()});
 document.addEventListener('submit',e=>{const f=e.target.closest('form.dict');if(!f)return;e.preventDefault();const g=+f.dataset.g,v=f.querySelector('input').value.trim();
