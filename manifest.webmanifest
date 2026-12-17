@@ -1,0 +1,15 @@
+{
+  "name": "들리는 보카 탐라",
+  "short_name": "들리는 탐라",
+  "description": "타임라인처럼 스크롤하며 듣고 외우는 토익 단어장",
+  "lang": "ko",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#000000",
+  "theme_color": "#ff5a1f",
+  "icons": [
+    {"src": "icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any"},
+    {"src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable"}
+  ]
+}
